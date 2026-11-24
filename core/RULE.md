@@ -3599,6 +3599,14 @@ Scala Header Version Update Rules
 
 These rules define how to maintain `@version` history in Scala file header comments.
 
+For an installed workflow route that owns Scala history normalization and
+conformance checking on the admitted candidate, follow its program-owned
+history path. During implementation, leave routine history comment updates to
+the runtime. Review and commit preparation use the attributable result for
+the same candidate. Report failed or interrupted history operations through
+the workflow's recovery path. Where the workflow provides no such automation,
+use the applicable manual rules below.
+
 Scope:
 - Applies to Scala files (`*.scala`) edited in the current task.
 - Apply this update as part of the file edit, not only at commit time.
