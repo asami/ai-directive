@@ -3355,11 +3355,54 @@ for existing code.
 
 # Test Policy
 
-This project follows a documented test policy.
+These rules apply across repositories that adopt ai-directive. Each repository
+uses `docs/spec/test-policy.md` or its equivalent to document its own execution
+bindings, prerequisites, and project-specific provisions.
 
-The authoritative specification is defined in:
+## Scala Test Classification and Default Execution
 
-    docs/spec/test-policy.md
+Ordinary `sbt test` (`FULL`) MUST exclude Slow-tagged tests and suites marked
+for explicit selection before preparing their fixtures or starting services.
+Projects using ScalaTest MUST configure this selection in their build or
+shared test runner. Live credentials or environment settings MUST preserve
+the ordinary selection.
+
+| Classification | Meaning and authoring rule |
+| --- | --- |
+| `HEAVY` | Execution time or resource cost warrants exclusion from ordinary runs. Pair the label with ScalaTest Slow. |
+| `EXTERNAL_SERVICE` | The test requires a real external API, database, or other service, including a real service started in a container. Pair the label with ScalaTest Slow and declare its actual prerequisites. |
+| `ADMISSION` | A short selection of basic acceptance tests drawn from ordinary local coverage. These tests remain eligible for `FULL`. |
+
+Use `@org.scalatest.tags.Slow` for an entire suite or `taggedAs` with
+`org.scalatest.tagobjects.Slow` for an individual test. `HEAVY` and
+`EXTERNAL_SERVICE` may coexist when both reasons apply. A short test that
+requires a real external service still needs `EXTERNAL_SERVICE` and Slow.
+Slow records the ordinary exclusion. The labels record its reasons.
+
+Use `@org.scalatest.DoNotDiscover` for suites that require selection by name,
+such as a recovery test that depends on a particular saved state or a
+fixture for explicit discovery. Keep these suites out of automatic and broad
+selections. Add Slow only when another applicable classification requires it.
+
+Record the reasons for exclusion in test metadata for both Slow-tagged tests
+and explicit-only suites. Reasons may be combined. Use `MANUAL` for a test
+requiring deliberate invocation with specific prerequisites or prior state,
+`TIMING` for tests of actual elapsed time or scheduler timing, and `FORK` for
+tests whose behavior requires JVM or process isolation. In a ScalaTest project
+using CNCF validation metadata, declare suite defaults through the declaration
+provider in `@ValidationSpecification`. Use the same metadata contract through
+`@ValidationScenario` when an individual case needs a different declaration.
+Configure actual process isolation in the build or test runner.
+
+Tests that use real external services require deliberate selection and their
+declared prerequisites. Keep the setup of ordinary tests free of external
+service startup. In-memory providers, embedded SQLite, and small test-owned
+same-JVM loopback fixtures remain eligible for ordinary runs.
+
+Routine `ADMISSION` honors the same exclusions as `FULL`. Aim for at most
+one minute of aggregate test-body time, excluding preparation and cleanup.
+Record actual coverage and execution time. `FULL` and focused describe
+execution scope. Define label-based invocation separately.
 
 ----------------------------------------------------------------------
 ExecutionContext Rules
