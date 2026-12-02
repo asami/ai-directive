@@ -4056,6 +4056,9 @@ These rules define where runtime/test work artifacts MUST be created.
 Scope:
 - Applies to temporary runtime files and local execution artifacts
   (for example: sqlite/db files, generated local config files, scripted work outputs).
+- Retained logs and execution reports follow the dated local backup convention
+  in [Document Lifecycle](document-lifecycle.md), rather than this runtime work
+  artifact layout.
 
 Placement:
 - Work artifacts MUST be created under `target/` only.

@@ -1,22 +1,29 @@
 # docs/journal
 
-Purpose: chronological design and execution trace.
+Purpose: design considerations and rationale only.
 
 Belongs:
 
-- dated decision notes
-- handoff records
-- retrospectives
-- rationale snapshots
-- historical traceability
+- the design problem and its premises
+- alternatives considered and rejected
+- reasons for the selected design
+- tradeoffs and the evolution of design reasoning
+- references to the related design, note, or specification
 
 Not allowed:
 
 - current work ledger ownership
 - checklist authority
 - finalized specification text
+- work logs, implementation chronology, and status reports
+- command output, test/review reports, and execution evidence
+- operational handoff and closure reports
 
-Journal entries may explain why something happened, but they do not become
-normative merely by existing here.
+All non-design use of `docs/journal/` is prohibited. Retain logs and execution
+records outside Git under `~/backup/work.d/YYYY/MM/DD/<project>/<target>/`.
+The project name and work target are both required.
+
+Journal entries explain why a design was chosen. They do not become normative
+merely by existing here.
 
 See `ai/directive/core/document-lifecycle.md`.

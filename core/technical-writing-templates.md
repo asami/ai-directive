@@ -23,7 +23,7 @@ The [Technical Writing Rules](technical-writing.md) govern reasoning, style, evi
 
 Accept the Japanese name, English name, or ID. Match English names case-insensitively. Use the template the user specifies. When continuing an existing document, preserve its chosen structure and explanatory approach. For a new explanatory document with no specified template, default to Background First, which follows the why–what–how sequence. If another template better suits the subject and audience, record the choice in the authoring notes.
 
-Keep the choice and its rationale in the request, brief, journal, or another authoring record. When recording a choice in a Core or Document, use a mechanism supported by its format. Keep the DSL within its defined fields.
+Keep the choice and its rationale in the request, brief, or another authoring record. Use `docs/journal/` only for design considerations and rationale; retain production logs under the local convention in [Document Lifecycle](document-lifecycle.md). When recording a choice in a Core or Document, use a mechanism supported by its format. Keep the DSL within its defined fields.
 
 <a id="背景導入型"></a>
 ## Background First

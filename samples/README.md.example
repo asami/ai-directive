@@ -107,7 +107,9 @@ Project documentation is organized into semantic layers under docs/:
   Behavioral specifications that implementations must satisfy
 
 - docs/journal/  
-  Chronological records (decisions, incidents, releases)
+  Design considerations and rationale only (problems, alternatives, reasons,
+  and tradeoffs). Non-design use is prohibited. Logs and execution records are
+  retained outside Git under `~/backup/work.d/YYYY/MM/DD/<project>/<target>/`.
 
 These layers are **not interchangeable**.
 Each carries a distinct semantic weight.

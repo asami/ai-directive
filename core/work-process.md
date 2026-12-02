@@ -99,8 +99,12 @@ Each Work SHOULD have:
 Work declarations MAY live in:
 
 - `docs/work/`
-- `docs/journal/`
+- `docs/phase/`
 - Session context (temporarily)
+
+`docs/journal/` is reserved for design records and MUST NOT hold Work
+declarations or execution logs. Apply [Document Lifecycle](document-lifecycle.md)
+for the documentation and local log destinations.
 
 ---
 
@@ -208,7 +212,11 @@ A Work MAY be closed only when:
 - Or it is explicitly superseded by another Work
   with rationale recorded
 
-Closed Work SHOULD be recorded in `docs/journal`.
+Record closure in the owning Phase or workflow record. Retain work logs and
+execution reports under `~/backup/work.d/YYYY/MM/DD/<project>/<target>/`, as defined by
+[Document Lifecycle](document-lifecycle.md). A design rationale that emerged
+from the work MAY be recorded separately in `docs/journal/`; routine closure
+does not authorize a non-design journal entry.
 
 ---
 

@@ -155,7 +155,12 @@ unless an explicit exception is documented.
 This repository is expected to be:
 - Versioned via Git tags
 - Updated explicitly by consuming projects
-- Referenced in project journals when updated
+- Update history retained in Git; record design rationale in project journals
+  only when it adds a design consideration
+
+Documentation placement follows [Document Lifecycle](core/document-lifecycle.md):
+`docs/journal/` holds design records only. Logs, test/review reports, execution
+evidence, and work records use `~/backup/work.d/YYYY/MM/DD/<project>/<target>/` outside Git.
 
 ## Summary
 

@@ -7,7 +7,7 @@ Rule map: [Core Rule Map](AGENT.md#core-rule-map)
 <a id="適用範囲と役割"></a>
 ## Scope and authority
 
-Apply these shared rules to technical explanations in specifications, designs, technical guides, references, procedures, articles, and derived summaries, slides, and video scripts. Apply the rules for claims, structure, and evidence to the Content Core and each localized Document. In journals, retain the record format and apply these rules to technical explanations and claims.
+Apply these shared rules to technical explanations in specifications, designs, technical guides, references, procedures, articles, and derived summaries, slides, and video scripts. Apply the rules for claims, structure, and evidence to the Content Core and each localized Document. In design journals, retain the record format and apply these rules to technical explanations and claims.
 
 Maintain shared rules for reasoning, style, evidence, figures, tables, and lists here. Projects reference them and supply their own glossaries, notation, article structures, and publication practices. Follow [SmartDox Authoring Rules](smartdox-authoring.md) for syntax and [Document Lifecycle](document-lifecycle.md) for the document’s role. Follow the target project’s authorities for emphasis, supported languages, spelling, and terminology. Site-specific conventions apply within their own scope.
 
@@ -73,7 +73,7 @@ At final review, follow just the headings and openings to check the progression 
 <a id="執筆情報と読者向け情報の境界"></a>
 ## Authoring information and reader-facing content
 
-Select content that helps the intended reader understand, judge, or act. Use audience and editorial instructions to choose the material, structure, and level of detail. Keep requests, prompts, editorial policies, review history, production steps, handoffs, and internal decisions in authoring records or journals. Publishing those instructions as claims or evidence burdens the reader with production history.
+Select content that helps the intended reader understand, judge, or act. Use audience and editorial instructions to choose the material, structure, and level of detail. Keep requests, prompts, editorial policies, review history, production steps, and handoffs in the appropriate authoring records. Retain their logs and execution reports under `~/backup/work.d/YYYY/MM/DD/<project>/<target>/`, following [Document Lifecycle](document-lifecycle.md). `docs/journal/` is reserved for design considerations and rationale. Publishing production instructions as claims or evidence burdens the reader with production history.
 
 Extract any technical rationale from an instruction and explain the subject’s purpose, mechanism, premises, and constraints. Retain definitions, evidence, scope, implementation status, and known limits needed to judge a claim.
 
@@ -82,7 +82,7 @@ Separate public claims, reasons, and conditions from writing instructions at the
 The following examples illustrate the distinction:
 
 - An instruction to assume engineers know basic authentication sets the level of detail. Apply it directly.
-- Keep a reviewer’s request for a duplicate-execution example in the journal. Explain in the article how repeated execution can increase I/O and latency even when the result is unchanged.
+- Keep a reviewer’s request for a duplicate-execution example in the authoring record; retain the review report under the local log convention. Explain in the article how repeated execution can increase I/O and latency even when the result is unchanged.
 - Give compared versions, sources examined, and feature support when readers need them to interpret the result.
 - Retain useful reading guidance, such as a note that a table compares cost and quality for identical inputs.
 

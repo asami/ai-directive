@@ -211,6 +211,11 @@ Executable Specifications are organized by package.
 
 ## Rules / Spec / Design Boundaries
 
+Before creating documentation or retaining work/execution records, apply
+[Document Lifecycle](document-lifecycle.md). `docs/journal/` is reserved for
+design records; non-design use is prohibited. Logs and execution records use
+the dated local backup convention defined there: `~/backup/work.d/YYYY/MM/DD/<project>/<target>/`.
+
 ### rules
 
 - naming rules
